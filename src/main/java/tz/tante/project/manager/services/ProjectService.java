@@ -15,6 +15,8 @@ import tz.tante.project.manager.repositories.SequenceRepository;
 import java.time.LocalDate;
 import java.util.List;
 
+import static java.time.ZoneOffset.UTC;
+
 @AllArgsConstructor
 @Service
 public class ProjectService
@@ -27,7 +29,7 @@ public class ProjectService
   {
     try
     {
-      int year = LocalDate.now().getYear();
+      int year = LocalDate.now(UTC).getYear();
       ProjectSequence sequence = sequenceRepository.findForUpdate(request.organizationId(), year)
         .orElseGet(() -> createSequence(year, request.organizationId()));
       long nextSequence = sequence.getLastSequence() + 1;
@@ -84,6 +86,20 @@ public class ProjectService
     List<Project> projects = projectRepository.findAll();
     return projects.stream()
       .map(this::mapToProjectDetailsDTO)
+      .toList();
+  }
+
+  public List<ProjectDetailsDTO> getProjectsByOrganization(Long organizationId)
+  {
+    if (organizationId <= 0)
+    {
+      throw new TanteException("Invalid organization ID: " + organizationId);
+    }
+    return projectRepository.findByOrganizationId(organizationId).stream()
+      .map(project -> new ProjectDetailsDTO(
+        project.getId(), project.getOrganizationId(), project.getName(), project.getDescription(),
+        project.getCode(), project.getStatus(), project.getStartDate(), project.getExpectedEndDate(),
+        project.getActualEndDate()))
       .toList();
   }
 }
