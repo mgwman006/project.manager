@@ -48,7 +48,7 @@ jobs:
 
           ssh -o StrictHostKeyChecking=no -i private_key \
           ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }} \
-           DB_USERNAME='${{ secrets.DB_USERNAME }}' \
+          "DB_USERNAME='${{ secrets.DB_USERNAME }}' \
            DB_PASSWORD='${{ secrets.DB_PASSWORD }}' \
            SERVER_PORT='${{ env.SERVER_PORT }}' \
            bash -s" << 'EOF'
