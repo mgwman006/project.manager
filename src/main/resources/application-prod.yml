@@ -1,0 +1,4 @@
+app:
+  cors:
+    allowed-origins:
+      - https://build.tante.tz
