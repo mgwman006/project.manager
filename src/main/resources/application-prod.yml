@@ -5,7 +5,7 @@ app:
 
 spring:
   datasource:
-    url: ${DB_URL}
+    url: jdbc:mysql://35.179.74.172:3306/project_management
   security:
     oauth2:
       resourceserver:

@@ -9,7 +9,7 @@ app:
 
 spring:
   datasource:
-    url: ${DB_URL}
+    url: jdbc:mysql://localhost:3306/project_management
   security:
     oauth2:
       resourceserver:
