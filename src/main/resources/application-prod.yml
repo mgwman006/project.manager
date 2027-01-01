@@ -2,6 +2,7 @@ app:
   cors:
     allowed-origins:
       - https://build.tante.tz
+      - https://www.build.tante.tz
 
 spring:
   datasource:
