@@ -1,6 +1,8 @@
 spring:
   application:
     name: project.manager
+  profiles:
+    active: ${ENV:dev}
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
@@ -19,6 +21,7 @@ server:
     context-path: /project-manager
   port: 8084
   address: 0.0.0.0
+  forward-headers-strategy: framework
 
 springdoc:
   api-docs:
@@ -30,11 +33,6 @@ springdoc:
 
 app:
   cors:
-    allowed-origins:
-      - http://localhost:8080
-      - http://localhost:4173
-      - http://192.168.1.81:4173
-      - http://localhost:4173
     allowed-methods:
       - GET
       - POST
