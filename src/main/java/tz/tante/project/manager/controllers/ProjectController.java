@@ -34,4 +34,11 @@ public class ProjectController
     return ResponseEntity.status(HttpStatus.OK.value())
       .body(ApiResponse.success(projects,HttpStatus.OK.value()));
   }
+
+  @GetMapping("/organizations/{organizationId}")
+  public ResponseEntity<ApiResponse<List<ProjectDetailsDTO>>> getProjectsByOrganization(
+    @PathVariable Long organizationId)
+  {
+    return ResponseEntity.ok(ApiResponse.success(projectService.getProjectsByOrganization(organizationId), HttpStatus.OK.value()));
+  }
 }
