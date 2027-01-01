@@ -2,3 +2,12 @@ app:
   cors:
     allowed-origins:
       - https://build.tante.tz
+
+spring:
+  datasource:
+    url: ${DB_URL}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://api.auth.tante.tz/auth-manager

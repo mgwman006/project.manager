@@ -71,7 +71,7 @@ jobs:
             --name project-manager \
             --restart always \
             -p 8084:8084 \
-            -e ENVIRONMENT=prod \
+            -e ENV=prod \
             -e DB_URL="$DB_URL" \
             -e DB_USERNAME="$DB_USERNAME" \
             -e DB_PASSWORD="$DB_PASSWORD" \
