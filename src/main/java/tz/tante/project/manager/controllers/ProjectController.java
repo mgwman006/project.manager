@@ -7,7 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tz.tante.project.manager.models.dtos.ApiResponse;
 import tz.tante.project.manager.models.dtos.requests.projects.ProjectCreateDTO;
+import tz.tante.project.manager.models.dtos.requests.sites.SiteCreateDTO;
 import tz.tante.project.manager.models.dtos.responses.ProjectDetailsDTO;
+import tz.tante.project.manager.models.dtos.responses.SiteDetailsDTO;
 import tz.tante.project.manager.services.ProjectService;
 
 import java.util.List;
@@ -41,4 +43,22 @@ public class ProjectController
   {
     return ResponseEntity.ok(ApiResponse.success(projectService.getProjectsByOrganization(organizationId), HttpStatus.OK.value()));
   }
-}
+
+  @PostMapping("/{projectId}/sites")
+  public ResponseEntity<ApiResponse<SiteDetailsDTO>> addSiteToProject(
+    @PathVariable Long projectId,
+    @Valid @RequestBody SiteCreateDTO request)
+  {
+    SiteDetailsDTO site = projectService.addSiteToProject(projectId, request);
+    return ResponseEntity.status(HttpStatus.CREATED)
+      .body(ApiResponse.success(site, HttpStatus.CREATED.value()));
+  }
+
+  @GetMapping("/{projectId}/sites")
+  public ResponseEntity<ApiResponse<List<SiteDetailsDTO>>> getSitesByProject(@PathVariable Long projectId)
+  {
+    List<SiteDetailsDTO> sites = projectService.getSitesByProject(projectId);
+    return ResponseEntity.ok(ApiResponse.success(sites, HttpStatus.OK.value()));
+  }
+
+ }

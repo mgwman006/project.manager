@@ -7,6 +7,7 @@ public record ProjectCreateDTO(
   String name,
   String description,
   LocalDateTime startDate,
-  LocalDateTime expectedEndDate)
+  LocalDateTime expectedEndDate,
+  Long createdByUserAccountId)
 {
 }

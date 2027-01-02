@@ -14,9 +14,15 @@ import lombok.Setter;
 @Embeddable
 public class Address
 {
-  private String street;
+  private Long postalCode;
 
-  private String area;
+  private Long houseNumber;
+
+  private String streetName;
+
+  private String ward;
+
+  private String district;
 
   private String city;
 
