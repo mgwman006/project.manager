@@ -30,6 +30,14 @@ public class Site extends BaseEntity {
   @JoinColumn(name = "project_id", nullable = false)
   private Project project;
 
+  @OneToOne(
+    mappedBy = "site",
+    fetch = FetchType.LAZY,
+    cascade = CascadeType.ALL,
+    orphanRemoval = true
+  )
+  private Location location;
+
   @OneToMany(
     mappedBy = "site",
     cascade = CascadeType.ALL,
