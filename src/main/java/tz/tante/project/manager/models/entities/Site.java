@@ -45,6 +45,13 @@ public class Site extends BaseEntity {
   )
   private Set<SiteDailyReport> dailyReports = new HashSet<>();
 
+  @OneToMany(
+    mappedBy = "site",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true
+  )
+  private Set<SiteTask> tasks = new HashSet<>();
+
   public void addDailyReport(SiteDailyReport report) {
     dailyReports.add(report);
     report.setSite(this);
