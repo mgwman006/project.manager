@@ -22,6 +22,10 @@ public abstract class BaseEntity
 
   private LocalDateTime updatedAt;
 
+  private Long createdByUserAccountId;
+
+  private Long updatedByUserAccountId;
+
   @PrePersist
   protected void onCreate()
   {
