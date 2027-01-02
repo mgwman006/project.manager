@@ -44,6 +44,12 @@ public class ProjectController
     return ResponseEntity.ok(ApiResponse.success(projectService.getProjectsByOrganization(organizationId), HttpStatus.OK.value()));
   }
 
+  @PostMapping("/{projectId}/complete")
+  public ResponseEntity<ApiResponse<ProjectDetailsDTO>> completeProject(@PathVariable Long projectId)
+  {
+    return ResponseEntity.ok(ApiResponse.success(projectService.completeProject(projectId), HttpStatus.OK.value()));
+  }
+
   @PostMapping("/{projectId}/sites")
   public ResponseEntity<ApiResponse<SiteDetailsDTO>> addSiteToProject(
     @PathVariable Long projectId,

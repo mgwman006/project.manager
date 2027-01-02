@@ -20,6 +20,8 @@ import tz.tante.project.manager.repositories.SequenceRepository;
 import tz.tante.project.manager.utilities.Utils;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 import static java.time.ZoneOffset.UTC;
@@ -113,6 +115,19 @@ public class ProjectService
     return projectRepository.findByOrganizationId(organizationId).stream()
       .map(this::mapToProjectDetailsDTO)
       .toList();
+  }
+
+  @Transactional
+  public ProjectDetailsDTO completeProject(Long projectId)
+  {
+    Project project = projectRepository.findForUpdate(projectId)
+      .orElseThrow(() -> new ResourceNotFoundException("Project not found: " + projectId));
+    if (project.getStatus() != ProjectStatus.COMPLETED)
+    {
+      project.setStatus(ProjectStatus.COMPLETED);
+      project.setActualEndDate(LocalDateTime.now(UTC).truncatedTo(ChronoUnit.MICROS));
+    }
+    return mapToProjectDetailsDTO(project);
   }
 
   @Transactional
